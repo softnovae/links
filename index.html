@@ -2,53 +2,118 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>영상 속 제품 모음</title>
-<meta name="description" content="쇼츠 영상에 나온 제품 링크 모음">
+<meta name="description" content="샀썰 쇼츠 영상에 나온 제품 링크 모음">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
 <style>
   :root {
-    --bg: #f6f5f2; --card: #ffffff; --text: #1d1d1f; --sub: #6b6b70;
-    --line: #e6e4df; --accent: #e8442e; --accent-text: #ffffff; --chip: #f0eeea;
+    --bg: #f6f5f2; --card: #ffffff; --text: #19191b; --sub: #6b6b72;
+    --line: #e7e4de; --accent: #e8442e; --accent-2: #ff7a3d; --chip: #f1eee9;
+    --ad: #ffd400; --ad-text: #1a1a1a; --ad-bg: #fff8d6; --ad-line: #f1dc7a;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.06);
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #141416; --card: #1f1f22; --text: #f2f2f3; --sub: #a0a0a6;
-      --line: #2e2e33; --accent: #ff5a42; --accent-text: #ffffff; --chip: #2a2a2e; }
+    :root { --bg: #121214; --card: #1c1c1f; --text: #f2f2f3; --sub: #a3a3aa;
+      --line: #2c2c31; --accent: #ff5a42; --accent-2: #ff8a4c; --chip: #27272b;
+      --ad-bg: #2a2614; --ad-line: #4a4220; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25); }
   }
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-    line-height: 1.5; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 520px; margin: 0 auto; padding: 28px 16px 48px; }
-  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.02em; }
-  .lead { margin: 0 0 18px; color: var(--sub); font-size: 14px; }
-  .search { width: 100%; padding: 13px 14px; font-size: 16px; border-radius: 12px;
-    border: 1px solid var(--line); background: var(--card); color: var(--text); outline: none; }
+    line-height: 1.5; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 32px 16px 40px; }
+
+  /* 머리 */
+  .head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .logo { flex: none; width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+    font-weight: 800; font-size: 19px; letter-spacing: -0.04em; box-shadow: 0 6px 16px rgba(232,68,46,.28); }
+  h1 { font-size: 22px; line-height: 1.25; margin: 0; letter-spacing: -0.03em; }
+  .lead { margin: 3px 0 0; color: var(--sub); font-size: 14px; }
+  .lead b { color: var(--text); }
+
+  /* 쿠팡 파트너스 공정위 문구 */
+  .disclose { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 16px; padding: 12px 14px;
+    background: var(--ad-bg); border: 1px solid var(--ad-line); border-radius: 14px;
+    font-size: 13px; line-height: 1.55; color: var(--text); }
+  .ad { flex: none; background: var(--ad); color: var(--ad-text); font-weight: 800; font-size: 12px;
+    padding: 2px 8px; border-radius: 6px; margin-top: 1px; }
+
+  /* 검색 */
+  .searchbar { position: sticky; top: 0; z-index: 5; margin: 0 -16px; padding: 10px 16px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .field { position: relative; }
+  .field svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--sub); pointer-events: none; }
+  .search { width: 100%; padding: 13px 14px 13px 42px; font-size: 16px; border-radius: 14px;
+    border: 1px solid var(--line); background: var(--card); color: var(--text); outline: none;
+    box-shadow: var(--shadow); -webkit-appearance: none; appearance: none; }
+  .search::placeholder { color: var(--sub); }
   .search:focus { border-color: var(--accent); }
-  .list { display: grid; gap: 14px; margin-top: 16px; }
-  .item { display: block; background: var(--card); border: 1px solid var(--line);
-    border-radius: 16px; overflow: hidden; text-decoration: none; color: inherit; }
-  .item:active { transform: scale(0.99); }
+
+  /* 목록 */
+  .list { display: grid; gap: 16px; margin-top: 8px; }
+  .item { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    overflow: hidden; text-decoration: none; color: inherit; box-shadow: var(--shadow);
+    transition: transform .15s ease, box-shadow .15s ease; }
+  .item:hover { transform: translateY(-2px); }
+  .item:active { transform: scale(0.985); }
+  .pic { position: relative; }
   .thumb { display: block; width: 100%; aspect-ratio: 540 / 310; object-fit: cover; background: var(--chip); }
+  .no { position: absolute; left: 10px; top: 10px; background: rgba(0,0,0,.72); color: #fff;
+    font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 99px;
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .new { position: absolute; right: 10px; top: 10px; background: var(--accent); color: #fff;
+    font-size: 11px; font-weight: 800; letter-spacing: .04em; padding: 4px 9px; border-radius: 99px; }
   .body { padding: 14px 16px 16px; }
-  .meta { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
-  .no { font-size: 12px; font-weight: 700; color: var(--accent); }
-  .kw { font-size: 12px; color: var(--sub); background: var(--chip); padding: 2px 8px; border-radius: 99px; }
-  .title { font-size: 16px; font-weight: 700; margin: 0 0 12px; letter-spacing: -0.01em; }
-  .btn { display: block; text-align: center; background: var(--accent); color: var(--accent-text);
-    font-weight: 700; font-size: 15px; padding: 12px; border-radius: 10px; }
-  .empty { display: none; text-align: center; color: var(--sub); padding: 32px 0; font-size: 14px; }
-  .notice { margin-top: 28px; font-size: 12px; color: var(--sub); text-align: center; }
+  .kw { display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent); padding: 3px 9px; border-radius: 99px; margin-bottom: 8px; }
+  .title { font-size: 16px; font-weight: 700; line-height: 1.45; margin: 0 0 14px; letter-spacing: -0.02em; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 6px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+    font-weight: 700; font-size: 15px; padding: 12px; border-radius: 12px; }
+  .btn svg { width: 16px; height: 16px; }
+  .empty { display: none; text-align: center; color: var(--sub); padding: 40px 0; font-size: 14px; }
+
+  /* 바닥 */
+  .foot { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line);
+    text-align: center; font-size: 12px; color: var(--sub); line-height: 1.7; }
+  .foot p { margin: 0 0 4px; }
+  .top { display: inline-block; margin-top: 10px; color: var(--sub); font-size: 12px; text-decoration: none;
+    border: 1px solid var(--line); border-radius: 99px; padding: 5px 12px; }
 </style>
 </head>
 <body>
 <main class="wrap">
-  <h1>영상 속 제품 모음</h1>
-  <p class="lead">영상 번호나 댓글 키워드로 찾아보세요.</p>
-  <input class="search" id="q" type="search" placeholder="예: 1편, 오픈형, 이어폰" aria-label="제품 검색">
+  <header class="head">
+    <div class="logo" aria-hidden="true">샀썰</div>
+    <div>
+      <h1>영상 속 제품 모음</h1>
+      <p class="lead">샀썰 쇼츠에 나온 제품 <b id="count">0</b>개</p>
+    </div>
+  </header>
+
+  <p class="disclose"><span class="ad">광고</span><span>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span></p>
+
+  <div class="searchbar">
+    <label class="field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="search" id="q" type="search" placeholder="영상 번호나 댓글 키워드 (예: 17편, 텀블러)" aria-label="제품 검색">
+    </label>
+  </div>
+
   <div class="list" id="list"></div>
   <p class="empty" id="empty">찾는 제품이 없어요. 다른 단어로 검색해 보세요.</p>
-  <p class="notice">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+  <footer class="foot">
+    <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p>가격과 재고는 쿠팡 사정에 따라 바뀔 수 있어요.</p>
+    <a class="top" href="#">맨 위로 ↑</a>
+  </footer>
 </main>
 
 <script>
@@ -78,6 +143,9 @@
   const empty = document.getElementById("empty");
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const items = [...ITEMS].sort((a, b) => b.no - a.no);
+  const latest = items.length ? items[0].no : 0;
+  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  document.getElementById("count").textContent = items.length;
 
   function render(q) {
     const s = q.trim().replace(/\s+/g, "").toLowerCase();
@@ -85,11 +153,15 @@
       (it.no + "편" + it.title + it.keyword + it.tags).replace(/\s+/g, "").toLowerCase().includes(s.replace(/^(\d+)$/, "$1편")));
     list.innerHTML = shown.map(it => `
       <a class="item" href="${esc(it.url)}" target="_blank" rel="noopener sponsored">
-        <img class="thumb" src="${esc(it.img)}" alt="" loading="lazy">
+        <div class="pic">
+          <img class="thumb" src="${esc(it.img)}" alt="" loading="lazy">
+          <span class="no">${it.no}편</span>
+          ${it.no === latest ? '<span class="new">NEW</span>' : ""}
+        </div>
         <div class="body">
-          <div class="meta"><span class="no">${it.no}편</span><span class="kw">#${esc(it.keyword)}</span></div>
+          <span class="kw">#${esc(it.keyword)}</span>
           <p class="title">${esc(it.title)}</p>
-          <span class="btn">제품 보러 가기</span>
+          <span class="btn">쿠팡에서 보기 ${arrow}</span>
         </div>
       </a>`).join("");
     empty.style.display = shown.length ? "none" : "block";
