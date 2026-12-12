@@ -108,7 +108,7 @@
   <div class="searchbar">
     <label class="field">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input class="search" id="q" type="search" placeholder="영상 번호나 댓글 키워드 (예: 17편, 텀블러)" aria-label="제품 검색">
+      <input class="search" id="q" type="search" placeholder="영상 번호나 댓글 키워드 (예: 주방 1탄, 텀블러)" aria-label="제품 검색">
     </label>
   </div>
 
@@ -143,14 +143,27 @@
     { no: 15, title: "누르면 완전 밀폐돼 뒤집어도 안 쏟아진다는, 만능 매직랩?", keyword: "매직랩", tags: "매직랩 밀폐랩 음식보관랩 진공밀폐 주방꿀템", img: "15.jpg", url: "https://link.coupang.com/a/iX3CAKZmdU" },
     { no: 16, title: "흰 운동화에 케첩 부어도 멀쩡하다는, 나노 방수 스프레이?", keyword: "방수 스프레이", tags: "방수스프레이 신발방수 운동화관리 발수코팅 흰운동화", img: "16.jpg", url: "https://link.coupang.com/a/i9IcW0xRYW" },
     { no: 17, title: "냄새나는 쓰레기봉투를 알아서 묶어준다는, 스마트 쓰레기통?", keyword: "자동 쓰레기통", tags: "스마트쓰레기통 자동밀봉쓰레기통 쓰레기통추천 자동센서휴지통 자취꿀템", img: "17.jpg", url: "https://link.coupang.com/a/i9IFEIS6Y8" },
+    // ▼ 주방꿀템 BEST 10 | 1탄 (12/13) — 10위부터 1위 순서로 적으면 화면엔 1위가 맨 위
+    { group: "주방 1탄", label: "주방 1탄 · 10위", title: "자석식 냉장고 옆면 선반 키친타월 걸이", keyword: "냉장고 자석 선반", tags: "자석선반 냉장고선반 키친타월걸이 주방수납", img: "k1_10.jpg", url: "https://link.coupang.com/a/jqqnUXqJZk" },
+    { group: "주방 1탄", label: "주방 1탄 · 9위", title: "실리콘 수전 물받이 매트", keyword: "수전 매트", tags: "수전매트 물받이매트 싱크대매트 배수매트", img: "k1_09.jpg", url: "https://link.coupang.com/a/jqqpnslD8C" },
+    { group: "주방 1탄", label: "주방 1탄 · 8위", title: "스텐 싱크대 수전 걸이식 거름망", keyword: "수전 거름망", tags: "거름망 수전거름망 싱크대거름망 음식물거름망", img: "k1_08.jpg", url: "https://link.coupang.com/a/jqqqyoH9jg" },
+    { group: "주방 1탄", label: "주방 1탄 · 7위", title: "원터치 주방세제 펌프 디스펜서", keyword: "세제 디스펜서", tags: "세제디스펜서 수세미거치대 세제펌프 설거지", img: "k1_07.jpg", url: "https://link.coupang.com/a/jqqrGDdkdM" },
+    { group: "주방 1탄", label: "주방 1탄 · 6위", title: "2in1 유리 오일 스프레이 분사기", keyword: "오일 스프레이", tags: "오일스프레이 오일병 기름병 에어프라이어", img: "k1_06.jpg", url: "https://link.coupang.com/a/jqqtpy7VKe" },
+    { group: "주방 1탄", label: "주방 1탄 · 5위", title: "360도 2단 회전 양념통 정리대", keyword: "회전 양념 정리대", tags: "양념통정리대 회전선반 회전트레이 주방정리", img: "k1_05.jpg", url: "https://link.coupang.com/a/jqqxzlP7TM" },
+    { group: "주방 1탄", label: "주방 1탄 · 4위", title: "자동 롤링 계란 정리함", keyword: "계란 보관함", tags: "계란보관함 계란트레이 에그트레이 냉장고정리", img: "k1_04.jpg", url: "https://link.coupang.com/a/jqqAHYThhA" },
+    { group: "주방 1탄", label: "주방 1탄 · 3위", title: "다기능 채소 슬라이서 채칼 바구니", keyword: "채칼", tags: "채칼 멀티채칼 야채슬라이서 강판", img: "k1_03.jpg", url: "https://link.coupang.com/a/jqqBSn7xEO" },
+    { group: "주방 1탄", label: "주방 1탄 · 2위", title: "싱크대 하부장 2단 L자 슬라이딩 정리함", keyword: "하부장 정리함", tags: "하부장정리함 싱크대정리 슬라이딩선반 주방수납", img: "k1_02.jpg", url: "https://link.coupang.com/a/jqqxSQZtka" },
+    { group: "주방 1탄", label: "주방 1탄 · 1위", title: "냉장고 음료 자동정렬 트레이", keyword: "음료 정렬대", tags: "음료정리대 음료디스펜서 캔정리 냉장고정리", img: "k1_01.jpg", url: "https://link.coupang.com/a/jqqlfEnxiC" },
   ];
   // ▲ 여기까지
 
   const list = document.getElementById("list");
   const empty = document.getElementById("empty");
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const items = [...ITEMS].sort((a, b) => b.no - a.no);
-  const latest = items.length ? items[0].no : 0;
+  // 나중에 적은 줄이 위로 (최신이 맨 위)
+  const items = ITEMS.map((it, i) => ({ ...it, _i: i })).reverse();
+  const grp = it => it.group || it.no;
+  const latest = items.length ? grp(items[0]) : 0;
   const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   document.getElementById("count").textContent = items.length;
 
@@ -162,7 +175,7 @@
     if (!keepPage) page = 1;
     const s = q.trim().replace(/\s+/g, "").toLowerCase();
     const shown = items.filter(it => !s ||
-      (it.no + "편" + it.title + it.keyword + it.tags).replace(/\s+/g, "").toLowerCase().includes(s.replace(/^(\d+)$/, "$1편")));
+      ((it.label || it.no + "편") + it.title + it.keyword + it.tags).replace(/\s+/g, "").toLowerCase().includes(s.replace(/^(\d+)$/, "$1편")));
     const pages = Math.max(1, Math.ceil(shown.length / PER));
     if (page > pages) page = pages;
     const view = shown.slice((page - 1) * PER, page * PER);
@@ -170,8 +183,8 @@
       <a class="item" href="${esc(it.url)}" target="_blank" rel="noopener sponsored">
         <div class="pic">
           <img class="thumb" src="${esc(it.img)}" alt="" loading="lazy">
-          <span class="no">${it.no}편</span>
-          ${it.no === latest ? '<span class="new">NEW</span>' : ""}
+          <span class="no">${esc(it.label || it.no + "편")}</span>
+          ${grp(it) === latest ? '<span class="new">NEW</span>' : ""}
         </div>
         <div class="body">
           <span class="kw">#${esc(it.keyword)}</span>
