@@ -77,6 +77,12 @@
     background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
     font-weight: 700; font-size: 15px; padding: 12px; border-radius: 12px; }
   .btn svg { width: 16px; height: 16px; }
+  /* 페이지 넘김 */
+  .pager { display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: wrap; margin: 20px 0 4px; }
+  .pager button { min-width: 40px; height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--card); color: var(--text); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .pager button.on { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; }
+  .pager button:disabled { opacity: .35; cursor: default; }
   .empty { display: none; text-align: center; color: var(--sub); padding: 40px 0; font-size: 14px; }
 
   /* 바닥 */
@@ -107,6 +113,7 @@
   </div>
 
   <div class="list" id="list"></div>
+  <nav class="pager" id="pager" aria-label="페이지"></nav>
   <p class="empty" id="empty">찾는 제품이 없어요. 다른 단어로 검색해 보세요.</p>
 
   <footer class="foot">
@@ -147,11 +154,19 @@
   const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   document.getElementById("count").textContent = items.length;
 
-  function render(q) {
+  const PER = 5;          // 한 페이지에 보일 제품 수
+  let page = 1;
+  const pager = document.getElementById("pager");
+  function go(n) { page = n; render(document.getElementById("q").value, true); }
+  function render(q, keepPage) {
+    if (!keepPage) page = 1;
     const s = q.trim().replace(/\s+/g, "").toLowerCase();
     const shown = items.filter(it => !s ||
       (it.no + "편" + it.title + it.keyword + it.tags).replace(/\s+/g, "").toLowerCase().includes(s.replace(/^(\d+)$/, "$1편")));
-    list.innerHTML = shown.map(it => `
+    const pages = Math.max(1, Math.ceil(shown.length / PER));
+    if (page > pages) page = pages;
+    const view = shown.slice((page - 1) * PER, page * PER);
+    list.innerHTML = view.map(it => `
       <a class="item" href="${esc(it.url)}" target="_blank" rel="noopener sponsored">
         <div class="pic">
           <img class="thumb" src="${esc(it.img)}" alt="" loading="lazy">
@@ -165,7 +180,20 @@
         </div>
       </a>`).join("");
     empty.style.display = shown.length ? "none" : "block";
+    let h = "";
+    if (pages > 1) {
+      h += `<button type="button" data-p="${page - 1}" ${page === 1 ? "disabled" : ""} aria-label="이전 페이지">‹</button>`;
+      for (let i = 1; i <= pages; i++) h += `<button type="button" data-p="${i}" class="${i === page ? "on" : ""}">${i}</button>`;
+      h += `<button type="button" data-p="${page + 1}" ${page === pages ? "disabled" : ""} aria-label="다음 페이지">›</button>`;
+    }
+    pager.innerHTML = h;
   }
+  pager.addEventListener("click", e => {
+    const b = e.target.closest("button[data-p]");
+    if (!b || b.disabled) return;
+    go(+b.dataset.p);
+    document.querySelector(".searchbar").scrollIntoView({ behavior: "smooth" });
+  });
   document.getElementById("q").addEventListener("input", e => render(e.target.value));
   render("");
 </script>
